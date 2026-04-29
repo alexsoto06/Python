@@ -45,20 +45,27 @@ def dijkstra(graph, start, end):
     3
     """
 
-    heap = [(0, start)]  # cost from start node,end node
-    visited = set()
-    while heap:
-        (cost, u) = heapq.heappop(heap)
-        if u in visited:
+    frontier = [(0, start)]  # min-heap of (distance_from_start, node)
+    explored = set()
+
+    while frontier:
+        current_distance, current_node = heapq.heappop(frontier)
+
+        if current_node in explored:
             continue
-        visited.add(u)
-        if u == end:
-            return cost
-        for v, c in graph[u]:
-            if v in visited:
+
+        explored.add(current_node)
+
+        if current_node == end:
+            return current_distance
+
+        for neighbor, edge_weight in graph[current_node]:
+            if neighbor in explored:
                 continue
-            next_item = cost + c
-            heapq.heappush(heap, (next_item, v))
+
+            distance_through_current = current_distance + edge_weight
+            heapq.heappush(frontier, (distance_through_current, neighbor))
+
     return -1
 
 
