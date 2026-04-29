@@ -32,10 +32,18 @@ vertex.
 """
 
 import heapq
+from typing import Dict, List, Tuple
+
+Graph = Dict[str, List[Tuple[str, int]]]
 
 
-def dijkstra(graph, start, end):
-    """Return the cost of the shortest path between vertices start and end.
+def dijkstra(graph: Graph, start: str, end: str) -> int:
+    """Return the cost of the shortest path from start to end.
+
+    The graph is represented as an adjacency list, where each node maps to a list
+    of (neighbor, weight) pairs. Dijkstra's algorithm finds the minimum total
+    weight path from the start node to the end node. If the end node cannot be
+    reached, the function returns -1.
 
     >>> dijkstra(G, "E", "C")
     6
@@ -45,8 +53,8 @@ def dijkstra(graph, start, end):
     3
     """
 
-    frontier = [(0, start)]  # min-heap of (distance_from_start, node)
-    explored = set()
+    frontier: List[Tuple[int, str]] = [(0, start)]  # min-heap of (distance, node)
+    explored: set[str] = set()
 
     while frontier:
         current_distance, current_node = heapq.heappop(frontier)
