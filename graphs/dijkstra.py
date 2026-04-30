@@ -31,19 +31,17 @@ distance between each vertex that makes up the path from start vertex to target
 vertex.
 """
 
-import heapq
-from typing import Dict, List, Tuple
+from heapq import heappop, heappush
 
-Graph = Dict[str, List[Tuple[str, int]]]
+Graph = dict[str, list[tuple[str, int]]]
 
 
 def dijkstra(graph: Graph, start: str, end: str) -> int:
     """Return the cost of the shortest path from start to end.
 
     The graph is represented as an adjacency list, where each node maps to a list
-    of (neighbor, weight) pairs. Dijkstra's algorithm finds the minimum total
-    weight path from the start node to the end node. If the end node cannot be
-    reached, the function returns -1.
+    of (neighbor, weight) pairs. If the end node cannot be reached from the
+    start node, the function returns -1.
 
     >>> dijkstra(G, "E", "C")
     6
@@ -53,26 +51,26 @@ def dijkstra(graph: Graph, start: str, end: str) -> int:
     3
     """
 
-    frontier: List[Tuple[int, str]] = [(0, start)]  # min-heap of (distance, node)
-    explored: set[str] = set()
+    frontier: list[tuple[int, str]] = [(0, start)]
+    visited: set[str] = set()
 
     while frontier:
-        current_distance, current_node = heapq.heappop(frontier)
+        current_distance, current_node = heappop(frontier)
 
-        if current_node in explored:
+        if current_node in visited:
             continue
 
-        explored.add(current_node)
+        visited.add(current_node)
 
         if current_node == end:
             return current_distance
 
         for neighbor, edge_weight in graph[current_node]:
-            if neighbor in explored:
+            if neighbor in visited:
                 continue
 
-            distance_through_current = current_distance + edge_weight
-            heapq.heappush(frontier, (distance_through_current, neighbor))
+            updated_distance = current_distance + edge_weight
+            heappush(frontier, (updated_distance, neighbor))
 
     return -1
 
